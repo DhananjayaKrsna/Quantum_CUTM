@@ -1,0 +1,53 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="glowGrad2" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#3D6BFF" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#3D6BFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hexGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#21E6C1"/>
+      <stop offset="50%" stop-color="#4E7CFF"/>
+      <stop offset="100%" stop-color="#8B5CFF"/>
+    </linearGradient>
+    <radialGradient id="ripple1" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#BFE0FF" stop-opacity="0"/>
+      <stop offset="86%" stop-color="#BFE0FF" stop-opacity="0"/>
+      <stop offset="92%" stop-color="#8FD8FF" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#8FD8FF" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blurSoft2" x="-120%" y="-120%" width="340%" height="340%">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+    <filter id="blurStar" x="-300%" y="-300%" width="700%" height="700%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <filter id="blurTiny" x="-300%" y="-300%" width="700%" height="700%">
+      <feGaussianBlur stdDeviation="2"/>
+    </filter>
+  </defs>
+
+  
+
+  <!-- ambient glow -->
+  <circle cx="256" cy="256" r="150" fill="url(#glowGrad2)" filter="url(#blurSoft2)"/>
+
+  <!-- circuit trace stubs -->
+  <line x1="381.4" y1="282.6" x2="408.8" y2="288.5" stroke="#5FB4FF" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+  <line x1="130.6" y1="229.4" x2="109.1" y2="224.8" stroke="#B98CFF" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+
+  <!-- hexagon chip frame -->
+  <path d="M 286.8,111.2 L 396.8,210.3 L 366.0,355.0 L 225.2,400.8 L 115.2,301.7 L 146.0,157.0 Z" fill="none" stroke="url(#hexGrad)" stroke-width="9" stroke-linejoin="round" opacity="0.95"/>
+
+  <!-- interference rings -->
+  <circle cx="256" cy="256" r="96" fill="none" stroke="#5FB4FF" stroke-width="2.4" opacity="0.55"/>
+  <circle cx="256" cy="256" r="68" fill="none" stroke="#8B5CFF" stroke-width="2.4" opacity="0.6"/>
+  <circle cx="256" cy="256" r="40" fill="none" stroke="#21E6C1" stroke-width="2.6" opacity="0.75"/>
+
+  <!-- core qubit -->
+  <circle cx="256" cy="256" r="34" fill="#3D6BFF" opacity="0.25" filter="url(#blurSoft2)"/>
+  <circle cx="256" cy="256" r="15" fill="#EAF2FF"/>
+  <circle cx="256" cy="256" r="7" fill="#FFFFFF"/>
+
+  <!-- nodes -->
+  <circle cx="286.8" cy="111.2" r="6.5" fill="#BFE8FF" opacity="0.85"/><circle cx="286.8" cy="111.2" r="6.5" fill="none" stroke="#5FB4FF" stroke-width="1.5" opacity="0.5"/><circle cx="396.8" cy="210.3" r="6.5" fill="#BFE8FF" opacity="0.85"/><circle cx="396.8" cy="210.3" r="6.5" fill="none" stroke="#5FB4FF" stroke-width="1.5" opacity="0.5"/><circle cx="366.0" cy="355.0" r="6.5" fill="#BFE8FF" opacity="0.85"/><circle cx="366.0" cy="355.0" r="6.5" fill="none" stroke="#5FB4FF" stroke-width="1.5" opacity="0.5"/><circle cx="225.2" cy="400.8" r="6.5" fill="#BFE8FF" opacity="0.85"/><circle cx="225.2" cy="400.8" r="6.5" fill="none" stroke="#5FB4FF" stroke-width="1.5" opacity="0.5"/><circle cx="115.2" cy="301.7" r="15" fill="#FF62B3" opacity="0.30" filter="url(#blurStar)"/><circle cx="115.2" cy="301.7" r="8.5" fill="#FF9FD1"/><circle cx="115.2" cy="301.7" r="4" fill="#FFF0F8"/><circle cx="146.0" cy="157.0" r="6.5" fill="#BFE8FF" opacity="0.85"/><circle cx="146.0" cy="157.0" r="6.5" fill="none" stroke="#5FB4FF" stroke-width="1.5" opacity="0.5"/>
+</svg>
