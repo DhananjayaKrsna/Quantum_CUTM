@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quantum_CUTM-AP | Centurion University Quantum Computing</title>
+<meta name="description" content="Official quantum computing page of Centurion University of Technology and Management, Andhra Pradesh Campus. CU-QC2M2 Research Centre, Amaravati Quantum Valley, events, achievements and research.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Poppins:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F5F8FF;
+  --bg-2:#EDF2FE;
+  --panel:#FFFFFF;
+  --panel-2:#F8FAFF;
+  --line:rgba(45,85,216,0.15);
+  --teal:#0EAF97;
+  --blue:#2D55D8;
+  --violet:#6D28D9;
+  --pink:#DB2777;
+  --sky:#1A56DB;
+  --ink:#0B1240;
+  --muted:#4A5578;
+  --grad:linear-gradient(90deg,#21E6C1,#4E7CFF,#8B5CFF);
+  --disp:'Orbitron',sans-serif;
+  --body:'Poppins',sans-serif;
+  --mono:'JetBrains Mono',monospace;
+  --shadow:0 10px 34px rgba(23,43,120,.09);
+  --rail-w:88px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--body);
+  font-weight:400;
+  font-size:17px;
+  line-height:1.8;
+  overflow-x:hidden;
+}
+::selection{background:rgba(78,124,255,.25);color:var(--ink)}
+
+/* ---------- circuit rail navigation ---------- */
+.rail{
+  position:fixed;left:0;top:0;bottom:0;width:var(--rail-w);
+  z-index:60;display:flex;flex-direction:column;align-items:center;
+  background:rgba(255,255,255,.82);backdrop-filter:blur(12px);
+  border-right:1px solid var(--line);
+  padding:18px 0 22px;
+}
+.rail .rail-logo{width:44px;height:44px;flex:0 0 auto;margin-bottom:10px}
+.rail .wire{
+  position:relative;flex:1;width:100%;
+  display:flex;flex-direction:column;justify-content:space-evenly;align-items:center;
+}
+.rail .wire::before{
+  content:"";position:absolute;top:6px;bottom:6px;left:50%;width:2px;transform:translateX(-50%);
+  background:linear-gradient(180deg,#21E6C1,#4E7CFF 55%,#8B5CFF);
+  opacity:.6;border-radius:2px;
+}
+.rail .photon{
+  position:absolute;left:50%;top:0;width:10px;height:10px;border-radius:50%;
+  transform:translate(-50%,-50%);
+  background:var(--blue);box-shadow:0 0 10px 3px rgba(45,85,216,.55),0 0 24px 8px rgba(78,124,255,.3);
+  transition:top .5s cubic-bezier(.4,.1,.2,1);
+  pointer-events:none;
+}
+.gate{
+  position:relative;z-index:2;
+  width:46px;height:40px;border-radius:9px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:13px;font-weight:600;
+  color:var(--sky);
+  background:#fff;
+  border:1.5px solid rgba(45,85,216,.35);
+  cursor:pointer;text-decoration:none;
+  box-shadow:0 3px 10px rgba(23,43,120,.08);
+  transition:all .25s ease;
+}
+.gate small{
+  position:absolute;left:56px;top:50%;transform:translateY(-50%) translateX(-6px);
+  font-family:var(--body);font-size:12px;font-weight:500;letter-spacing:.4px;
+  color:var(--ink);background:#fff;
+  border:1px solid var(--line);border-radius:6px;padding:4px 11px;
+  box-shadow:var(--shadow);
+  white-space:nowrap;opacity:0;pointer-events:none;transition:all .22s ease;
+}
+.gate:hover small{opacity:1;transform:translateY(-50%) translateX(0)}
+.gate:hover{border-color:var(--teal);color:var(--teal);box-shadow:0 0 14px rgba(14,175,151,.3)}
+.gate.active{
+  background:linear-gradient(135deg,rgba(33,230,193,.16),rgba(139,92,255,.16));
+  border-color:var(--teal);color:var(--ink);
+  box-shadow:0 0 14px rgba(33,230,193,.4);
+}
+.gate.meter{border-radius:50% 50% 9px 9px}
+
+/* ---------- layout ---------- */
+main{margin-left:var(--rail-w)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(22px,4.5vw,64px)}
+section{padding:clamp(84px,11vh,148px) 0;position:relative}
+.eyebrow{
+  font-family:var(--mono);font-size:13px;letter-spacing:3px;text-transform:uppercase;
+  color:var(--teal);font-weight:600;display:inline-flex;align-items:center;gap:12px;margin-bottom:18px;
+}
+.eyebrow::before{content:"";width:34px;height:2.5px;background:var(--grad);border-radius:2px}
+h1{font-family:var(--disp);line-height:1.18}
+h2,h3{font-family:var(--body);line-height:1.3}
+h2{font-size:clamp(1.65rem,3.2vw,2.45rem);font-weight:700;margin-bottom:20px;letter-spacing:-.3px;color:var(--ink)}
+h2 .g{background:linear-gradient(90deg,#0EAF97,#2D55D8,#6D28D9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);max-width:820px;font-size:clamp(1rem,1.35vw,1.12rem)}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- hero ---------- */
+.hero{
+  min-height:100svh;display:flex;align-items:center;
+  padding:120px 0 90px;overflow:hidden;
+  background:linear-gradient(180deg,#EEF3FF 0%,var(--bg) 100%);
+}
+#qfield{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.hero::after{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(1000px 560px at 68% 38%,rgba(78,124,255,.10),transparent 62%),
+             linear-gradient(180deg,rgba(245,248,255,.1),rgba(245,248,255,.9) 94%);
+}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.25fr .9fr;gap:56px;align-items:center;width:100%}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:1.6px;color:var(--sky);
+  border:1px solid rgba(45,85,216,.28);border-radius:999px;padding:8px 18px;
+  background:rgba(255,255,255,.75);backdrop-filter:blur(6px);margin-bottom:26px;
+  box-shadow:0 4px 16px rgba(23,43,120,.07);
+}
+.hero-badge .dot{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 8px rgba(14,175,151,.8);animation:blink 2.2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+.hero h1{
+  font-size:clamp(2.05rem,4.8vw,3.7rem);font-weight:800;letter-spacing:.5px;margin-bottom:10px;color:var(--ink);
+}
+.hero h1 .g{background:linear-gradient(90deg,#0EAF97,#2D55D8,#6D28D9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .sub{
+  font-family:var(--body);font-weight:600;letter-spacing:6px;font-size:clamp(.8rem,1.4vw,1rem);
+  color:var(--sky);text-transform:uppercase;margin-bottom:8px;
+}
+.hero .rule{width:280px;max-width:60%;height:4px;border-radius:2px;background:var(--grad);margin:18px 0 26px}
+.hero p.tag{color:var(--muted);max-width:640px;font-size:clamp(1rem,1.3vw,1.12rem)}
+.psi{font-family:var(--mono);color:var(--pink);font-weight:600}
+.hero-cta{display:flex;flex-wrap:wrap;gap:16px;margin-top:38px}
+.btn{
+  font-family:var(--body);font-weight:600;font-size:.97rem;letter-spacing:.3px;
+  padding:14px 30px;border-radius:12px;text-decoration:none;transition:all .25s ease;
+}
+.btn-solid{background:linear-gradient(90deg,#0EAF97,#2D55D8);color:#fff;box-shadow:0 8px 26px rgba(45,85,216,.3)}
+.btn-solid:hover{transform:translateY(-2px);box-shadow:0 12px 34px rgba(45,85,216,.42)}
+.btn-ghost{border:1.5px solid rgba(45,85,216,.4);color:var(--sky);background:rgba(255,255,255,.6)}
+.btn-ghost:hover{border-color:var(--teal);color:var(--teal);box-shadow:0 0 18px rgba(14,175,151,.2)}
+.hero-logo{display:flex;justify-content:center}
+.hero-logo svg{width:min(400px,80%);height:auto;filter:drop-shadow(0 14px 40px rgba(61,107,255,.28))}
+.spin-slow{transform-origin:256px 256px;animation:spin 26s linear infinite}
+.spin-rev{transform-origin:256px 256px;animation:spinrev 34s linear infinite}
+.core-pulse{transform-origin:256px 256px;animation:pulse 3.2s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes spinrev{to{transform:rotate(-360deg)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
+
+/* ---------- stats ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:64px}
+.stat{
+  background:var(--panel);
+  border:1px solid var(--line);border-radius:18px;padding:26px 24px;
+  position:relative;overflow:hidden;box-shadow:var(--shadow);
+}
+.stat::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad)}
+.stat .n{font-family:var(--body);font-weight:700;font-size:clamp(1.6rem,2.6vw,2.3rem);color:var(--ink)}
+.stat .n em{font-style:normal;color:var(--teal)}
+.stat .l{font-size:.86rem;color:var(--muted);margin-top:6px;letter-spacing:.2px;line-height:1.6}
+
+/* ---------- cards ---------- */
+.grid{display:grid;gap:24px}
+.g2{grid-template-columns:1fr 1fr}
+.g3{grid-template-columns:repeat(3,1fr)}
+.card{
+  background:var(--panel);
+  border:1px solid var(--line);border-radius:20px;
+  padding:34px 32px;position:relative;overflow:hidden;box-shadow:var(--shadow);
+  transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease;
+}
+.card:hover{transform:translateY(-6px);border-color:rgba(14,175,151,.45);box-shadow:0 18px 44px rgba(23,43,120,.14)}
+.card .ic{
+  width:52px;height:52px;border-radius:14px;margin-bottom:20px;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(78,124,255,.1);border:1px solid rgba(45,85,216,.2);
+  font-size:24px;
+}
+.card h3{font-size:1.12rem;font-weight:700;letter-spacing:-.2px;margin-bottom:12px;color:var(--ink)}
+.card p{color:var(--muted);font-size:.97rem}
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
+.chip{
+  font-family:var(--mono);font-size:11.5px;font-weight:600;padding:5px 13px;border-radius:999px;
+  color:var(--sky);border:1px solid rgba(45,85,216,.28);background:var(--panel-2);
+}
+
+/* ---------- timeline ---------- */
+.timeline{position:relative;margin-top:56px;padding-left:44px}
+.timeline::before{
+  content:"";position:absolute;left:10px;top:8px;bottom:8px;width:2px;
+  background:linear-gradient(180deg,#21E6C1,#4E7CFF,#8B5CFF);opacity:.6;border-radius:2px;
+}
+.tl-item{position:relative;padding-bottom:46px}
+.tl-item:last-child{padding-bottom:0}
+.tl-item::before{
+  content:"";position:absolute;left:-40px;top:8px;width:14px;height:14px;border-radius:50%;
+  background:#fff;border:3px solid var(--teal);
+  box-shadow:0 0 10px rgba(14,175,151,.4);
+}
+.tl-item .when{font-family:var(--mono);font-size:12.5px;font-weight:600;letter-spacing:1.5px;color:var(--teal)}
+.tl-item h3{font-size:1.13rem;font-weight:700;margin:8px 0 10px;color:var(--ink)}
+.tl-item p{color:var(--muted);font-size:.97rem;max-width:840px}
+
+/* ---------- events ---------- */
+.event{
+  display:grid;grid-template-columns:190px 1fr;gap:34px;
+  background:var(--panel);
+  border:1px solid var(--line);border-radius:22px;padding:38px 40px;margin-bottom:26px;
+  position:relative;overflow:hidden;box-shadow:var(--shadow);transition:border-color .3s ease;
+}
+.event:hover{border-color:rgba(109,40,217,.4)}
+.event::after{
+  content:"";position:absolute;right:-70px;top:-70px;width:220px;height:220px;border-radius:50%;
+  background:radial-gradient(circle,rgba(139,92,255,.1),transparent 70%);pointer-events:none;
+}
+.ev-date{
+  align-self:start;text-align:center;border:1px solid rgba(45,85,216,.22);border-radius:16px;
+  padding:20px 12px;background:var(--panel-2);
+}
+.ev-date .d{font-family:var(--body);font-weight:700;font-size:1.35rem;color:var(--teal)}
+.ev-date .y{font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:2px;color:var(--muted);margin-top:6px}
+.event h3{font-size:1.2rem;font-weight:700;color:var(--ink);margin-bottom:6px}
+.event .speaker{font-weight:600;color:var(--sky);font-size:.97rem;margin-bottom:12px}
+.event p{color:var(--muted);font-size:.97rem}
+.event .with{margin-top:16px;font-family:var(--mono);font-size:12px;font-weight:600;color:var(--pink);letter-spacing:.4px}
+
+/* ---------- circuit divider ---------- */
+.circuit-div{height:70px;margin:0;position:relative;overflow:hidden;opacity:.85}
+.circuit-div svg{width:100%;height:100%}
+
+/* ---------- people / faculty ---------- */
+.faculty{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:20px}
+.f-card{
+  background:var(--panel);
+  border:1px solid var(--line);border-radius:20px;padding:34px;box-shadow:var(--shadow);
+}
+.f-card h3{font-size:1.05rem;font-weight:700;color:var(--ink);margin-bottom:14px;letter-spacing:-.2px}
+.f-card ul{list-style:none}
+.f-card li{
+  color:var(--muted);font-size:.96rem;padding:10px 0 10px 30px;position:relative;
+  border-bottom:1px dashed rgba(45,85,216,.15);
+}
+.f-card li:last-child{border-bottom:none}
+.f-card li::before{
+  content:"";position:absolute;left:2px;top:19px;width:9px;height:9px;border-radius:50%;
+  border:2px solid var(--blue);box-shadow:0 0 6px rgba(45,85,216,.4);
+}
+.f-card li b{color:var(--ink);font-weight:600}
+
+/* ---------- partners ---------- */
+.partners{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:14px}
+.partner{
+  border:1px solid var(--line);border-radius:18px;padding:34px 26px;text-align:center;
+  background:var(--panel);box-shadow:var(--shadow);transition:all .3s ease;position:relative;overflow:hidden;
+}
+.partner::before{content:"";position:absolute;inset:0;background:radial-gradient(340px 140px at 50% 0%,rgba(33,230,193,.12),transparent 70%);opacity:0;transition:opacity .3s ease}
+.partner:hover::before{opacity:1}
+.partner:hover{border-color:rgba(14,175,151,.5);transform:translateY(-4px)}
+.partner .pn{font-family:var(--body);font-weight:700;font-size:1.18rem;background:linear-gradient(90deg,#0EAF97,#2D55D8,#6D28D9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.partner .pt{font-size:.88rem;color:var(--muted);margin-top:10px}
+
+/* ---------- measurement banner ---------- */
+.measure{
+  margin-top:70px;border-radius:24px;overflow:hidden;position:relative;
+  background:linear-gradient(120deg,rgba(33,230,193,.1),rgba(78,124,255,.1),rgba(139,92,255,.12));
+  border:1px solid rgba(45,85,216,.2);
+  padding:52px clamp(28px,5vw,64px);
+  display:grid;grid-template-columns:1.4fr .6fr;gap:30px;align-items:center;
+}
+.measure h3{font-size:clamp(1.2rem,2.2vw,1.65rem);font-weight:700;color:var(--ink);margin-bottom:12px}
+.measure p{color:var(--muted)}
+.measure .ket{
+  font-family:var(--mono);font-weight:600;text-align:center;font-size:clamp(1.3rem,2.8vw,2rem);color:var(--teal);
+  text-shadow:0 0 20px rgba(33,230,193,.35);
+}
+
+/* ---------- Bloch sphere simulation ---------- */
+.qsphere{
+  margin-top:48px;background:var(--panel);border:1px solid var(--line);border-radius:24px;
+  padding:clamp(26px,3.5vw,42px);box-shadow:var(--shadow);
+}
+.qsphere-header h3{font-size:1.22rem;font-weight:700;color:var(--ink);letter-spacing:-.2px}
+.qsphere-header p{font-family:var(--mono);font-size:13px;color:var(--muted);margin-top:8px;line-height:1.7}
+.qsphere-header p sup{font-size:9px}
+.qsphere-row{display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,3.5vw,42px);align-items:start;margin-top:28px}
+#qsphere{
+  width:380px;max-width:100%;height:auto;cursor:grab;border-radius:18px;touch-action:none;
+  background:radial-gradient(circle at 50% 40%,#FDFEFF,#EDF2FE 78%);
+  border:1px solid var(--line);
+}
+#qsphere:active{cursor:grabbing}
+.qsphere-info{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.qinfo-box{background:var(--panel-2);border:1px solid var(--line);border-radius:14px;padding:15px 17px}
+.qinfo-box:first-child,.qinfo-box:nth-child(4),.qinfo-box:nth-child(5){grid-column:1/-1}
+.qinfo-label{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted)}
+.qinfo-val{font-family:var(--mono);font-size:15.5px;font-weight:600;color:var(--sky);margin-top:5px}
+.state-eq{font-size:13.5px;word-break:break-word}
+.prob-bar-wrap{margin-top:8px}
+.prob-row{display:flex;align-items:center;gap:10px;margin-top:7px}
+.prob-lbl{font-family:var(--mono);font-size:12.5px;font-weight:600;color:var(--ink);width:26px}
+.prob-bar-bg{flex:1;height:10px;border-radius:6px;background:#E3E9F8;overflow:hidden}
+.prob-bar{height:100%;border-radius:6px;transition:width .12s linear}
+.prob-pct{font-family:var(--mono);font-size:12.5px;font-weight:600;color:var(--muted);width:48px;text-align:right}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line);padding:56px 0 40px;background:var(--bg-2)}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:30px;align-items:center}
+.foot .fl{display:flex;align-items:center;gap:16px}
+.foot .fl svg{width:46px;height:46px}
+.foot .ft-name{font-family:var(--disp);font-weight:600;letter-spacing:1px;font-size:1rem;color:var(--ink)}
+.foot .ft-sub{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:2.5px;color:var(--sky)}
+.foot .rt{color:var(--muted);font-size:.88rem;text-align:right;line-height:1.75}
+
+/* ---------- responsive ---------- */
+@media(max-width:1020px){
+  .hero .wrap{grid-template-columns:1fr;gap:36px}
+  .hero-logo{order:-1}
+  .hero-logo svg{width:min(260px,60%)}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:1fr 1fr}
+  .faculty{grid-template-columns:1fr}
+  .measure{grid-template-columns:1fr}
+  .partners{grid-template-columns:1fr 1fr}
+  .qsphere-row{grid-template-columns:1fr}
+  #qsphere{justify-self:center}
+}
+@media(max-width:720px){
+  :root{--rail-w:0px}
+  main{margin-left:0}
+  .rail{
+    top:auto;bottom:0;left:0;right:0;width:100%;height:66px;
+    flex-direction:row;padding:0 12px;border-right:none;border-top:1px solid var(--line);
+  }
+  .rail .rail-logo{display:none}
+  .rail .wire{flex-direction:row;height:100%}
+  .rail .wire::before{top:50%;bottom:auto;left:8px;right:8px;width:auto;height:2px;transform:translateY(-50%);
+    background:linear-gradient(90deg,#21E6C1,#4E7CFF 55%,#8B5CFF)}
+  .rail .photon{top:50% !important;transform:translate(-50%,-50%);transition:left .5s cubic-bezier(.4,.1,.2,1)}
+  .gate{width:38px;height:34px;font-size:12px}
+  .gate small{display:none}
+  body{padding-bottom:66px}
+  .g2,.g3,.partners{grid-template-columns:1fr}
+  .event{grid-template-columns:1fr;padding:30px 26px}
+  .ev-date{display:inline-block;padding:12px 22px;justify-self:start}
+  .stats{grid-template-columns:1fr 1fr}
+  .timeline{padding-left:34px}
+  .tl-item::before{left:-30px}
+  .qsphere-info{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important}
+  .reveal{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<!-- shared brand symbol -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="hexGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#21E6C1"/><stop offset="50%" stop-color="#4E7CFF"/><stop offset="100%" stop-color="#8B5CFF"/>
+    </linearGradient>
+    <radialGradient id="glowGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#3D6BFF" stop-opacity="0.45"/><stop offset="100%" stop-color="#3D6BFF" stop-opacity="0"/>
+    </radialGradient>
+    <symbol id="qicon" viewBox="0 0 512 512">
+      <circle cx="256" cy="256" r="150" fill="url(#glowGrad)"/>
+      <path d="M 286.8,111.2 L 396.8,210.3 L 366.0,355.0 L 225.2,400.8 L 115.2,301.7 L 146.0,157.0 Z" fill="none" stroke="url(#hexGrad)" stroke-width="9" stroke-linejoin="round" opacity="0.95"/>
+      <circle cx="256" cy="256" r="96" fill="none" stroke="#5FB4FF" stroke-width="2.4" opacity="0.55"/>
+      <circle cx="256" cy="256" r="68" fill="none" stroke="#8B5CFF" stroke-width="2.4" opacity="0.6"/>
+      <circle cx="256" cy="256" r="40" fill="none" stroke="#21E6C1" stroke-width="2.6" opacity="0.75"/>
+      <circle cx="256" cy="256" r="15" fill="#EAF2FF" stroke="#4E7CFF" stroke-width="2.5"/><circle cx="256" cy="256" r="7" fill="#FFFFFF"/>
+      <circle cx="286.8" cy="111.2" r="6.5" fill="#BFE8FF" opacity="0.85"/>
+      <circle cx="396.8" cy="210.3" r="6.5" fill="#BFE8FF" opacity="0.85"/>
+      <circle cx="366.0" cy="355.0" r="6.5" fill="#BFE8FF" opacity="0.85"/>
+      <circle cx="225.2" cy="400.8" r="6.5" fill="#BFE8FF" opacity="0.85"/>
+      <circle cx="115.2" cy="301.7" r="8.5" fill="#FF9FD1"/><circle cx="115.2" cy="301.7" r="4" fill="#FFF0F8"/>
+      <circle cx="146.0" cy="157.0" r="6.5" fill="#BFE8FF" opacity="0.85"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- circuit rail navigation -->
+<nav class="rail" aria-label="Section navigation, styled as a quantum circuit">
+  <svg class="rail-logo" aria-hidden="true"><use href="#qicon"/></svg>
+  <div class="wire" id="wire">
+    <span class="photon" id="photon"></span>
+    <a class="gate" href="#home" data-sec="home">H<small>Home | Hadamard</small></a>
+    <a class="gate" href="#journey" data-sec="journey">T<small>Journey | Timeline</small></a>
+    <a class="gate" href="#research" data-sec="research">R<small>Research Centre</small></a>
+    <a class="gate" href="#bloch" data-sec="bloch">B<small>Bloch Sphere Simulation</small></a>
+    <a class="gate" href="#events" data-sec="events">E<small>Events</small></a>
+    <a class="gate" href="#faculty" data-sec="faculty">F<small>Faculty</small></a>
+    <a class="gate" href="#students" data-sec="students">S<small>Students</small></a>
+    <a class="gate" href="#partners" data-sec="partners">X<small>Industry Partners</small></a>
+    <a class="gate meter" href="#contact" data-sec="contact">M<small>Measure | Contact</small></a>
+  </div>
+</nav>
+
+<main>
+<!-- ================= HERO ================= -->
+<section class="hero" id="home">
+  <canvas id="qfield" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div>
+      <span class="hero-badge"><span class="dot"></span> AMARAVATI QUANTUM VALLEY | NATIONAL QUANTUM MISSION</span>
+      <div class="sub">Quantum Technology</div>
+      <h1>Quantum_<span class="g">CUTM-AP</span></h1>
+      <div class="rule"></div>
+      <p class="tag">
+        The official quantum computing page of Centurion University of Technology and Management,
+        Andhra Pradesh Campus. From first-semester quantum mechanics to industrial case use-case problems on
+        quantum hardware, this is our journey, in superposition of teaching, research and industry:
+        <span class="psi">|&psi;&rang; = &alpha;|learn&rang; + &beta;|discover&rang;</span>
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-solid" href="#research">Explore the Research Centre</a>
+        <a class="btn btn-ghost" href="#events">See Our Events</a>
+      </div>
+    </div>
+    <div class="hero-logo">
+      <svg viewBox="0 0 512 512" role="img" aria-label="Quantum CUTM-AP logo">
+        <circle cx="256" cy="256" r="150" fill="url(#glowGrad)"/>
+        <path d="M 286.8,111.2 L 396.8,210.3 L 366.0,355.0 L 225.2,400.8 L 115.2,301.7 L 146.0,157.0 Z" fill="none" stroke="url(#hexGrad)" stroke-width="9" stroke-linejoin="round" opacity="0.95"/>
+        <g class="spin-slow">
+          <circle cx="256" cy="256" r="96" fill="none" stroke="#5FB4FF" stroke-width="2.4" opacity="0.55" stroke-dasharray="500 103"/>
+          <circle cx="256" cy="256" r="40" fill="none" stroke="#21E6C1" stroke-width="2.6" opacity="0.75" stroke-dasharray="200 51"/>
+        </g>
+        <g class="spin-rev">
+          <circle cx="256" cy="256" r="68" fill="none" stroke="#8B5CFF" stroke-width="2.4" opacity="0.6" stroke-dasharray="340 87"/>
+        </g>
+        <g class="core-pulse">
+          <circle cx="256" cy="256" r="15" fill="#EAF2FF" stroke="#4E7CFF" stroke-width="2.5"/><circle cx="256" cy="256" r="7" fill="#FFFFFF"/>
+        </g>
+        <circle cx="286.8" cy="111.2" r="6.5" fill="#BFE8FF" opacity="0.85"/>
+        <circle cx="396.8" cy="210.3" r="6.5" fill="#BFE8FF" opacity="0.85"/>
+        <circle cx="366.0" cy="355.0" r="6.5" fill="#BFE8FF" opacity="0.85"/>
+        <circle cx="225.2" cy="400.8" r="6.5" fill="#BFE8FF" opacity="0.85"/>
+        <circle cx="115.2" cy="301.7" r="8.5" fill="#FF9FD1"><animate attributeName="opacity" values="1;.4;1" dur="2.4s" repeatCount="indefinite"/></circle>
+        <circle cx="115.2" cy="301.7" r="4" fill="#FFF0F8"/>
+        <circle cx="146.0" cy="157.0" r="6.5" fill="#BFE8FF" opacity="0.85"/>
+      </svg>
+    </div>
+  </div>
+</section>
+<!-- ================= JOURNEY ================= -->
+<section id="journey">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Our Journey So Far</span>
+      <h2>A University in <span class="g">Superposition</span> of Ambition and Action</h2>
+      <p class="lead">
+        CUTM-AP entered the quantum era with a clear conviction: quantum literacy must begin in the
+        first semester, not the final year. What started as classroom instruction has grown into a
+        dedicated research centre, a state-level coordination role in the Amaravati Quantum Valley,
+        international student recognition, and active research collaborations with quantum industry.
+      </p>
+    </div>
+    <div class="stats reveal">
+      <div class="stat"><div class="n" data-count="87">0</div><div class="l">Students selected for Qiskit Global Summer School 2026, IBM Quantum, USA</div></div>
+      <div class="stat"><div class="n"><em>Sem 1</em></div><div class="l">Quantum subjects taught from the very first semester</div></div>
+      <div class="stat"><div class="n" data-count="2">0</div><div class="l">Flagship IEEE-partnered quantum events hosted in 2026</div></div>
+      <div class="stat"><div class="n" data-count="3">0</div><div class="l">Industry partners for quantum technology exchange</div></div>
+    </div>
+    <div class="timeline reveal">
+      <div class="tl-item">
+        <span class="when">FOUNDATION</span>
+        <h3>Quantum from Semester One</h3>
+        <p>Quantum Computing, Quantum Mechanics, Quantum Information Theory and Quantum Algorithms
+        enter the curriculum from the first semester, supported by all the required mathematics,
+        calculus and mechanics. Students build the foundation before they build the circuits.</p>
+      </div>
+      <div class="tl-item">
+        <span class="when">RESEARCH CENTRE</span>
+        <h3>CU-QC&sup2;M&sup2; Research Centre on Quantum Computing</h3>
+        <p>The university establishes its dedicated research centre under the School of Computing,
+        Data Science and AI, focusing on quantum algorithms for drug discovery and quantum key
+        distribution for secure communication.</p>
+      </div>
+      <div class="tl-item">
+        <span class="when">STATE MISSION</span>
+        <h3>Quantum Innovation Coordinator, Amaravati Quantum Valley</h3>
+        <p>CUTM-AP is closely linked with the Amaravati Quantum Valley under the National Quantum
+        Mission, India, working with APSCHE and the Government of Andhra Pradesh through regular
+        quantum awareness meetings and coordination activity.</p>
+      </div>
+      <div class="tl-item">
+        <span class="when">2026-04-14</span>
+        <h3>World Quantum Day at CUTM-AP</h3>
+        <p>An IEEE-partnered session on photonics-based quantum computing brings frontier research
+        directly to our students, aligned with UN SDG 4, Quality Education.</p>
+      </div>
+      <div class="tl-item">
+        <span class="when">2026 MID-YEAR</span>
+        <h3>87 Students Reach IBM Quantum's Global Stage</h3>
+        <p>87 students from our university are selected for the Qiskit Global Summer School 2026 by
+        IBM Quantum, USA, a milestone that reflects the depth of our quantum-first curriculum.</p>
+      </div>
+      <div class="tl-item">
+        <span class="when">2026-07-16</span>
+        <h3>World AI Appreciation Day: QMLOps in the Real World</h3>
+        <p>A session on automating and scaling quantum AI beyond the lab, again in collaboration
+        with IEEE Quantum, IEEE Computer Society and IEEE Vizag Bay Section.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="circuit-div" aria-hidden="true">
+  <svg viewBox="0 0 1400 70" preserveAspectRatio="none">
+    <line x1="0" y1="35" x2="1400" y2="35" stroke="#4E7CFF" stroke-width="1.4" opacity=".35"/>
+    <rect x="180" y="20" width="30" height="30" rx="6" fill="none" stroke="#21E6C1" stroke-width="1.6" opacity=".7"/>
+    <text x="195" y="41" text-anchor="middle" font-family="monospace" font-size="15" fill="#21E6C1" opacity=".8">H</text>
+    <circle cx="480" cy="35" r="6" fill="none" stroke="#8B5CFF" stroke-width="1.6" opacity=".7"/>
+    <line x1="480" y1="29" x2="480" y2="41" stroke="#8B5CFF" stroke-width="1.6" opacity=".7"/>
+    <rect x="760" y="20" width="30" height="30" rx="6" fill="none" stroke="#7FD4FF" stroke-width="1.6" opacity=".7"/>
+    <text x="775" y="41" text-anchor="middle" font-family="monospace" font-size="13" fill="#7FD4FF" opacity=".8">Rz</text>
+    <circle cx="1060" cy="35" r="5" fill="#FF9FD1" opacity=".85"/>
+    <rect x="1250" y="20" width="30" height="30" rx="6" fill="none" stroke="#21E6C1" stroke-width="1.6" opacity=".7"/>
+    <path d="M1257 43 a8 8 0 0 1 16 0" fill="none" stroke="#21E6C1" stroke-width="1.6" opacity=".8"/>
+    <line x1="1265" y1="43" x2="1271" y2="33" stroke="#21E6C1" stroke-width="1.6" opacity=".8"/>
+  </svg>
+</div>
+
+<!-- ================= RESEARCH ================= -->
+<section id="research">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">CU-QC&sup2;M&sup2; Research Centre</span>
+      <h2>Research That <span class="g">Entangles</span> Quantum with Human Impact</h2>
+      <p class="lead">
+        The CU-QC&sup2;M&sup2; Research Centre on Quantum Computing operates under the School of
+        Computing, Data Science and AI at CUTM-AP. Its work is anchored in two flagship tracks,
+        quantum-accelerated drug discovery and quantum-secure communication, alongside applied
+        quantum machine learning for healthcare and artificial super intelligence.
+      </p>
+    </div>
+    <div class="grid g2 reveal" style="margin-top:48px">
+      <div class="card">
+        <div class="ic">&#9879;</div>
+        <h3>Quantum Drug Discovery</h3>
+        <p>Variational quantum algorithms applied to cancer drug discovery, targeting the
+        drug-ligand interface. The centre works with VQE, DMET embedding and
+        adaptive ansatz methods, including the in-house GAHE-VQE approach, Gradient-Adaptive
+        Hotspot Embedding VQE, developed for hotspot binding energetics and submitted as a
+        use case to the NQCC UK Quantum Hackathon 2026.</p>
+        <div class="chips"><span class="chip">VQE</span><span class="chip">DMET</span><span class="chip">Adaptive Ansatz</span><span class="chip">GAHE-VQE</span><span class="chip">Drug-Ligand</span></div>
+      </div>
+      <div class="card">
+        <div class="ic">&#128273;</div>
+        <h3>QKD for Quantum Communication</h3>
+        <p>Quantum key distribution research for tamper-evident, physics-secured communication.
+        The centre studies QKD protocols and their role in building quantum-safe network
+        infrastructure, an area of direct relevance to national quantum communication goals and
+        to our industry partnership with NQM Guided Labs.</p>
+        <div class="chips"><span class="chip">QKD</span><span class="chip">Quantum Networks</span><span class="chip">Post-Quantum Security</span></div>
+      </div>
+      <div class="card">
+        <div class="ic">&#129657;</div>
+        <h3>Quantum ML for Healthcare</h3>
+        <p>A hybrid quantum-classical skin lesion classifier is under active development, combining
+        the HAM10000 dermatology dataset, an Advanced Deep Neural Network feature extractor and a variational
+        quantum classifier, implemented on the Qiskit Aer simulation stack with 95.56% AUC Score.</p>
+        <div class="chips"><span class="chip">HAM10000</span><span class="chip">Advanced DNN</span><span class="chip">VQC</span><span class="chip">Qiskit Aer</span></div>
+      </div>
+      <div class="card">
+        <div class="ic">&#128752;</div>
+        <h3>Quantum ML for GIS Drone Imagery</h3>
+        <p>Students and researchers apply quantum machine learning to real GIS drone imagery use
+        cases, exploring how quantum feature maps and hybrid pipelines can support geospatial
+        analysis, an applied track that connects classroom skills to field problems.</p>
+        <div class="chips"><span class="chip">QML</span><span class="chip">GIS</span><span class="chip">Drone Imagery</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BLOCH SPHERE SIMULATION ================= -->
+<section id="bloch">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Live Simulation</span>
+      <h2>Interact with a <span class="g">Qubit</span> in Real Time</h2>
+      <p class="lead">
+        Every quantum bit our students program lives on this sphere. The Bloch sphere maps any
+        single-qubit state onto a point on a unit sphere, with the poles as the computational
+        basis states. Watch the state precess in real time, drag the sphere to change your
+        viewpoint, and read the measurement probabilities as they evolve.
+      </p>
+    </div>
+    <div class="qsphere reveal">
+      <div class="qsphere-inner">
+        <div class="qsphere-header">
+          <h3>Bloch Sphere: Quantum State Visualization</h3>
+          <p>|&psi;&rang; = cos(&theta;/2)|0&rang; + e<sup>i&phi;</sup>sin(&theta;/2)|1&rang; &nbsp;&middot;&nbsp; Drag to rotate &middot; Click to toggle auto-spin</p>
+        </div>
+        <div class="qsphere-row">
+          <canvas id="qsphere" width="380" height="380"></canvas>
+          <div class="qsphere-info">
+            <div class="qinfo-box">
+              <div class="qinfo-label">Current State |&psi;&rang;</div>
+              <div class="qinfo-val state-eq" id="qinfo-state">0.501|0&rang; + e^(i247&deg;)&middot;0.865|1&rang;</div>
+            </div>
+            <div class="qinfo-box">
+              <div class="qinfo-label">Polar Angle &theta;</div>
+              <div class="qinfo-val" id="qinfo-theta">119.8&deg;</div>
+            </div>
+            <div class="qinfo-box">
+              <div class="qinfo-label">Azimuthal Angle &phi;</div>
+              <div class="qinfo-val" id="qinfo-phi">246.9&deg;</div>
+            </div>
+            <div class="qinfo-box">
+              <div class="qinfo-label">Measurement Probabilities</div>
+              <div class="prob-bar-wrap">
+                <div class="prob-row">
+                  <span class="prob-lbl">|0&rang;</span>
+                  <div class="prob-bar-bg"><div class="prob-bar" id="bar-a2" style="width: 25.1386%; background: rgb(26, 86, 219);"></div></div>
+                  <span class="prob-pct" id="qinfo-a2">25.1%</span>
+                </div>
+                <div class="prob-row">
+                  <span class="prob-lbl">|1&rang;</span>
+                  <div class="prob-bar-bg"><div class="prob-bar" id="bar-b2" style="width: 74.8614%; background: rgb(109, 40, 217);"></div></div>
+                  <span class="prob-pct" id="qinfo-b2">74.9%</span>
+                </div>
+              </div>
+            </div>
+            <div class="qinfo-box">
+              <div class="qinfo-label">Legend</div>
+              <div style="display:flex;flex-direction:column;gap:.3rem;margin-top:.2rem">
+                <span style="font-size:11px;color:#1a56db;font-family:'JetBrains Mono',monospace">&rarr; State vector |&psi;&rang;</span>
+                <span style="font-size:11px;color:#1a56db;font-family:'JetBrains Mono',monospace">&#9472; Z-axis: |0&rang;/|1&rang; poles</span>
+                <span style="font-size:11px;color:#059669;font-family:'JetBrains Mono',monospace">&#9472; X-axis: |+&rang;/|&minus;&rang; states</span>
+                <span style="font-size:11px;color:#b45309;font-family:'JetBrains Mono',monospace">&theta; arc: polar angle</span>
+                <span style="font-size:11px;color:#047857;font-family:'JetBrains Mono',monospace">&phi; arc: azimuthal angle</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EVENTS ================= -->
+<section id="events">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Quantum Events</span>
+      <h2>Where the Quantum Community <span class="g">Interferes Constructively</span></h2>
+      <p class="lead">
+        Our flagship sessions bring national quantum researchers directly to CUTM-AP students,
+        organised in collaboration with IEEE Quantum, IEEE Computer Society and the IEEE Vizag Bay
+        Section.
+      </p>
+    </div>
+    <div style="margin-top:48px">
+      <div class="event reveal">
+        <div class="ev-date"><div class="d">APR 14</div><div class="y">2026-04-14</div></div>
+        <div>
+          <h3>World Quantum Day: Understanding Photonics Based Quantum Computer</h3>
+          <div class="speaker">Dr. Sandeep Kumar Goyal, Associate Professor of Physics, IISER Mohali</div>
+          <p>Dr. Goyal brings extensive international research experience, having served as a
+          Postdoctoral Research Fellow at the University of Calgary, Canada, and the University of
+          KwaZulu-Natal, Durban, South Africa. The session gave students exposure to frontier topics
+          in quantum science and research pathways in the field, aligned with UN SDG 4, Quality
+          Education.</p>
+          <div class="with">In collaboration with IEEE Quantum | IEEE Computer Society | IEEE Vizag Bay Section</div>
+        </div>
+      </div>
+      <div class="event reveal">
+        <div class="ev-date"><div class="d">JUL 16</div><div class="y">2026-07-16</div></div>
+        <div>
+          <h3>World AI Appreciation Day: The QMLOps, Automating and Scaling Quantum AI in the Real World</h3>
+          <div class="speaker">Dr. Shirshendu Layek, Assistant Professor, Department of Data Science and Artificial Intelligence, IIIT Dharwad</div>
+          <p>The session explored how quantum computing and artificial intelligence are moving
+          beyond the lab to address real, pressing challenges and to build more sustainable,
+          resilient systems, from automation pipelines to production-grade quantum AI.</p>
+          <div class="with">In collaboration with IEEE Quantum | IEEE Computer Society | IEEE Vizag Bay Section</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="circuit-div" aria-hidden="true">
+  <svg viewBox="0 0 1400 70" preserveAspectRatio="none">
+    <line x1="0" y1="35" x2="1400" y2="35" stroke="#8B5CFF" stroke-width="1.4" opacity=".35"/>
+    <rect x="300" y="20" width="30" height="30" rx="6" fill="none" stroke="#FF9FD1" stroke-width="1.6" opacity=".7"/>
+    <text x="315" y="41" text-anchor="middle" font-family="monospace" font-size="15" fill="#FF9FD1" opacity=".85">X</text>
+    <circle cx="700" cy="35" r="6" fill="none" stroke="#21E6C1" stroke-width="1.6" opacity=".7"/>
+    <line x1="700" y1="29" x2="700" y2="41" stroke="#21E6C1" stroke-width="1.6" opacity=".7"/>
+    <rect x="1080" y="20" width="30" height="30" rx="6" fill="none" stroke="#5FB4FF" stroke-width="1.6" opacity=".7"/>
+    <text x="1095" y="41" text-anchor="middle" font-family="monospace" font-size="13" fill="#5FB4FF" opacity=".85">Ry</text>
+  </svg>
+</div>
+
+<!-- ================= FACULTY ================= -->
+<section id="faculty">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Faculty Competency</span>
+      <h2>Leadership <span class="g">Coupled</span> to the National Quantum Mission</h2>
+      <p class="lead">
+        The quantum programme at CUTM-AP is led by faculty with pedigree from India's premier
+        institutes and an active role in state and national quantum policy.
+      </p>
+    </div>
+    <div class="faculty reveal">
+      <div class="f-card">
+        <h3>Academic Pedigree and Experience</h3>
+        <ul>
+          <li>Alumnus of <b>NIT Rourkela</b> and <b>IIT Madras</b>, two of India's tier-one institutes.</li>
+          <li>MITACS GRI 2024 Scholar with 2 Other International Fellowships.</li>
+          <li>Qiskit certified professional with hands-on experience in quantum programming.</li>
+          <li>Rich, hands-on experience in <b>quantum computing since student days</b>, carried into a years of teaching and research practice.</li>
+          <li>Member of the <b>CU-QC&sup2;M&sup2; Research Centre on Quantum Computing</b> at the School of Computing, Data Science and AI.</li>
+          <li>Delegate at the <b>National Quantum Summit 2026</b>, engaging with India's quantum research and policy community.</li>
+          <li>Govt. of AP - Invited Delegate at the <b>Inauguration of the Amaravati Quantum Valley's X-Labs</b>, representing India's quantum research community.</li>
+          <li>Active participant in national quantum initiatives and collaborations.</li>
+        </ul>
+      </div>
+      <div class="f-card">
+        <h3>Amaravati Quantum Valley Role</h3>
+        <ul>
+          <li>Serves as a <b>Quantum Innovation Coordinator (QIC)</b> for the Amaravati Quantum Valley under the <b>National Quantum Mission, India</b>.</li>
+          <li>Closely linked with <b>APSCHE</b> and the <b>Government of Andhra Pradesh</b>, participating in regular quantum awareness meetings.</li>
+          <li>Drives quantum orientation for first-year students under the Amaravati Quantum Valley initiative, connecting them with the state quantum ecosystem.</li>
+          <li>Bridges university classrooms with industry programmes for quantum technology exchange.</li>
+          <li>Coordinates with national quantum research centres and industry partners for collaborative projects.</li>
+          <li>CUTM-AP Selected for the IBM-Quantum USA Sponsored Qiskit Fall Fest 2026</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STUDENTS ================= -->
+<section id="students">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Student Competency</span>
+      <h2>Students Prepared for the <span class="g">Quantum Decade</span></h2>
+      <p class="lead">
+        Quantum at CUTM-AP is not an elective afterthought. It is a first-semester commitment that
+        produces internationally recognised student outcomes.
+      </p>
+    </div>
+    <div class="grid g2 reveal" style="margin-top:48px">
+      <div class="card">
+        <div class="ic">&#127942;</div>
+        <h3>87 Selected by IBM Quantum, USA</h3>
+        <p>87 students from our university were selected for the Qiskit Global Summer School 2026
+        conducted by IBM Quantum, USA, one of the most competitive global quantum education
+        programmes, placing CUTM-AP students on an international stage.</p>
+      </div>
+      <div class="card">
+        <div class="ic">&#128218;</div>
+        <h3>Quantum Curriculum from Semester One</h3>
+        <p>Quantum Computing, Quantum Mechanics, Quantum Information Theory and Quantum Algorithms
+        are taught as subjects from the first semester itself, with all the basic mathematics,
+        calculus and mechanics required to master them.</p>
+      </div>
+      <div class="card">
+        <div class="ic">&#9989;</div>
+        <h3>Qiskit Fundamentals Certified</h3>
+        <p>Students carry Qiskit Fundamentals certification, demonstrating verified, hands-on
+        capability with the world's most widely used open-source quantum computing framework.</p>
+      </div>
+      <div class="card">
+        <div class="ic">&#128300;</div>
+        <h3>Real Use Cases, Not Toy Problems</h3>
+        <p>Student teams work on real use cases in healthcare and GIS drone imagery, applying
+        hybrid quantum-classical pipelines to problems that matter beyond the classroom.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ================= PARTNERS ================= -->
+<section id="partners">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Industry Support</span>
+      <h2>Quantum Technology <span class="g">Exchange</span> Partners</h2>
+      <p class="lead">
+        Our quantum programme is supported by leading Indian quantum technology companies through
+        technology exchange, exposure and collaboration.
+      </p>
+    </div>
+    <div class="partners reveal">
+      <div class="partner">
+        <div class="pn">QpiAI</div>
+        <div class="pt">Full-stack quantum computing and AI systems, Bengaluru</div>
+      </div>
+      <div class="partner">
+        <div class="pn">QNu Labs</div>
+        <div class="pt">Quantum-safe security and QKD communication technology</div>
+      </div>
+      <div class="partner">
+        <div class="pn">Chinar Quantum AI Labs</div>
+        <div class="pt">Quantum AI research and applications collaboration</div>
+      </div>
+    </div>
+    <div class="measure reveal" id="contact">
+      <div>
+        <h3>Measure Our State: Collaborate with Quantum_CUTM-AP</h3>
+        <p>
+          For event partnerships, research collaboration, industry programmes or admissions to our
+          quantum-first curriculum, reach the CU-QC&sup2;M&sup2; Research Centre on Quantum
+          Computing, School of Computing, Data Science and AI, Centurion University of Technology
+          and Management, Andhra Pradesh Campus.
+        </p>
+      </div>
+      <div class="ket" id="ketBox">|&psi;&rang; &rarr; |CUTM-AP&rang;</div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div class="fl">
+      <svg aria-hidden="true"><use href="#qicon"/></svg>
+      <div>
+        <div class="ft-name">Quantum_CUTM-AP</div>
+        <div class="ft-sub">QUANTUM TECHNOLOGY</div>
+      </div>
+    </div>
+    <div class="rt">
+      Centurion University of Technology and Management, Andhra Pradesh Campus<br>
+      School of Computing, Data Science and AI | CU-QC&sup2;M&sup2; Research Centre on Quantum Computing<br>
+      Amaravati Quantum Valley | National Quantum Mission, India<br>
+      laxmikantsutar@cutmap.ac.in
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- entanglement field canvas ---------- */
+  var cv = document.getElementById('qfield');
+  var ctx = cv.getContext('2d');
+  var W,H,pts=[],N;
+  function size(){
+    var r = cv.parentElement.getBoundingClientRect();
+    W = cv.width = r.width; H = cv.height = r.height;
+    N = Math.min(90, Math.floor(W*H/16000));
+    pts = [];
+    for(var i=0;i<N;i++){
+      pts.push({
+        x:Math.random()*W, y:Math.random()*H,
+        vx:(Math.random()-.5)*.35, vy:(Math.random()-.5)*.35,
+        r:Math.random()*1.8+.7,
+        hue:[ '14,175,151','45,85,216','109,40,217','219,39,119' ][Math.floor(Math.random()*4)]
+      });
+    }
+  }
+  function frame(){
+    ctx.clearRect(0,0,W,H);
+    for(var i=0;i<pts.length;i++){
+      var p=pts[i];
+      p.x+=p.vx; p.y+=p.vy;
+      if(p.x<0||p.x>W)p.vx*=-1;
+      if(p.y<0||p.y>H)p.vy*=-1;
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.r,0,6.2832);
+      ctx.fillStyle='rgba('+p.hue+',.55)';
+      ctx.fill();
+      for(var j=i+1;j<pts.length;j++){
+        var q=pts[j],dx=p.x-q.x,dy=p.y-q.y,d=dx*dx+dy*dy;
+        if(d<15500){
+          ctx.beginPath();
+          ctx.moveTo(p.x,p.y); ctx.lineTo(q.x,q.y);
+          ctx.strokeStyle='rgba(45,85,216,'+(0.13*(1-d/15500))+')';
+          ctx.lineWidth=1;
+          ctx.stroke();
+        }
+      }
+    }
+    if(!reduced) requestAnimationFrame(frame);
+  }
+  size();
+  window.addEventListener('resize',size);
+  if(reduced){ frame(); } else { requestAnimationFrame(frame); }
+
+  /* ---------- scroll reveal ---------- */
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+  /* ---------- counters: measurement collapse ---------- */
+  var cio = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting) return;
+      var el=e.target, target=+el.getAttribute('data-count'), t0=null;
+      if(reduced){ el.textContent=target; cio.unobserve(el); return; }
+      var flick=0, flickId=setInterval(function(){
+        el.textContent=Math.floor(Math.random()*target*1.4);
+        if(++flick>10){
+          clearInterval(flickId);
+          (function step(ts){
+            if(!t0)t0=ts;
+            var k=Math.min((ts-t0)/900,1);
+            el.textContent=Math.floor(target*(1-Math.pow(1-k,3)));
+            if(k<1)requestAnimationFrame(step); else el.textContent=target;
+          })(performance.now());
+        }
+      },55);
+      cio.unobserve(el);
+    });
+  },{threshold:.6});
+  document.querySelectorAll('[data-count]').forEach(function(el){ cio.observe(el); });
+
+  /* ---------- circuit rail: active gate + photon ---------- */
+  var gates=[].slice.call(document.querySelectorAll('.gate'));
+  var photon=document.getElementById('photon');
+  var wire=document.getElementById('wire');
+  var secs=gates.map(function(g){ return document.getElementById(g.getAttribute('data-sec')); });
+  function movePhoton(g){
+    var wr=wire.getBoundingClientRect(), gr=g.getBoundingClientRect();
+    if(window.innerWidth<=720){
+      photon.style.left=(gr.left-wr.left+gr.width/2)+'px';
+      photon.style.top='50%';
+    }else{
+      photon.style.top=(gr.top-wr.top+gr.height/2)+'px';
+      photon.style.left='50%';
+    }
+  }
+  function setActive(i){
+    gates.forEach(function(g,k){ g.classList.toggle('active',k===i); });
+    movePhoton(gates[i]);
+  }
+  var sio = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){
+        var i=secs.indexOf(e.target);
+        if(i>-1) setActive(i);
+      }
+    });
+  },{rootMargin:'-42% 0px -50% 0px'});
+  secs.forEach(function(s){ if(s) sio.observe(s); });
+  window.addEventListener('resize',function(){ 
+    var a=gates.findIndex(function(g){return g.classList.contains('active')});
+    if(a>-1) movePhoton(gates[a]);
+  });
+  setActive(0);
+
+  /* ---------- ket easter interaction ---------- */
+  var ket=document.getElementById('ketBox'), states=['|CUTM-AP&rang;','|discover&rang;','|Amaravati&rang;','|Qiskit&rang;','|future&rang;'];
+  var ki=0;
+  ket.style.cursor='pointer';
+  ket.addEventListener('click',function(){
+    ki=(ki+1)%states.length;
+    ket.innerHTML='|&psi;&rang; &rarr; '+states[ki];
+  });
+})();
+
+/* ================= Bloch sphere real-time simulation ================= */
+(function(){
+  var cv=document.getElementById('qsphere');
+  if(!cv) return;
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var ctx=cv.getContext('2d');
+  var DPR=Math.min(window.devicePixelRatio||1,2);
+  var SIZE=380;
+  cv.width=SIZE*DPR; cv.height=SIZE*DPR;
+  cv.style.width=SIZE+'px'; cv.style.height=SIZE+'px';
+  ctx.scale(DPR,DPR);
+  var CX=SIZE/2, CY=SIZE/2, R=138;
+
+  /* view */
+  var yaw=-0.65, pitch=0.42, auto=!reduced;
+  /* quantum state */
+  var theta=119.8*Math.PI/180, phi=246.9*Math.PI/180;
+  var t0=performance.now();
+
+  var elState=document.getElementById('qinfo-state'),
+      elTh=document.getElementById('qinfo-theta'),
+      elPh=document.getElementById('qinfo-phi'),
+      elA2=document.getElementById('qinfo-a2'),
+      elB2=document.getElementById('qinfo-b2'),
+      barA=document.getElementById('bar-a2'),
+      barB=document.getElementById('bar-b2');
+
+  function proj(p){
+    var cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+    var x1=p[0]*cy+p[1]*sy, y1=-p[0]*sy+p[1]*cy, z1=p[2];
+    var depth=y1*cp-z1*sp;         /* toward viewer if negative */
+    var up=y1*sp+z1*cp;
+    return [CX+R*x1, CY-R*up, depth];
+  }
+  function seg(a,b,color,w,alphaF,alphaB,dash){
+    var A=proj(a),B=proj(b);
+    var front=(A[2]+B[2])/2<0;
+    ctx.beginPath();
+    ctx.moveTo(A[0],A[1]); ctx.lineTo(B[0],B[1]);
+    ctx.strokeStyle=color;
+    ctx.globalAlpha=front?alphaF:alphaB;
+    ctx.lineWidth=w;
+    ctx.setLineDash(dash||[]);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.globalAlpha=1;
+  }
+  function ring(fn,color,w,alphaF,alphaB){
+    var N=72;
+    for(var i=0;i<N;i++){
+      seg(fn(i/N*6.2832),fn((i+1)/N*6.2832),color,w,alphaF,alphaB);
+    }
+  }
+  function arrowHead(tip,from,color,size){
+    var ang=Math.atan2(tip[1]-from[1],tip[0]-from[0]);
+    ctx.beginPath();
+    ctx.moveTo(tip[0],tip[1]);
+    ctx.lineTo(tip[0]-size*Math.cos(ang-0.42),tip[1]-size*Math.sin(ang-0.42));
+    ctx.lineTo(tip[0]-size*Math.cos(ang+0.42),tip[1]-size*Math.sin(ang+0.42));
+    ctx.closePath();
+    ctx.fillStyle=color;
+    ctx.fill();
+  }
+  function label(p,txt,color){
+    var P=proj(p);
+    ctx.font='600 13px "JetBrains Mono",monospace';
+    ctx.fillStyle=color;
+    ctx.globalAlpha=P[2]<0?1:.55;
+    ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillText(txt,P[0],P[1]);
+    ctx.globalAlpha=1;
+  }
+
+  function render(){
+    ctx.clearRect(0,0,SIZE,SIZE);
+
+    /* sphere silhouette */
+    ctx.beginPath();
+    ctx.arc(CX,CY,R,0,6.2832);
+    ctx.strokeStyle='#B9C7EA'; ctx.lineWidth=1.6; ctx.stroke();
+    var g=ctx.createRadialGradient(CX-R*.3,CY-R*.35,R*.1,CX,CY,R);
+    g.addColorStop(0,'rgba(78,124,255,.07)');
+    g.addColorStop(1,'rgba(78,124,255,.02)');
+    ctx.fillStyle=g; ctx.fill();
+
+    /* wireframe: equator + two meridians + two latitude circles */
+    ring(function(a){return [Math.cos(a),Math.sin(a),0];},'#8FA3D8',1.1,.75,.28);
+    ring(function(a){return [Math.cos(a),0,Math.sin(a)];},'#C3CDEB',1,.6,.22);
+    ring(function(a){return [0,Math.cos(a),Math.sin(a)];},'#C3CDEB',1,.6,.22);
+    ring(function(a){return [.7071*Math.cos(a),.7071*Math.sin(a),.7071];},'#D5DDF2',1,.5,.2);
+    ring(function(a){return [.7071*Math.cos(a),.7071*Math.sin(a),-.7071];},'#D5DDF2',1,.5,.2);
+
+    /* axes */
+    seg([0,0,-1.06],[0,0,1.06],'#1a56db',1.8,.9,.4);        /* Z */
+    seg([-1.06,0,0],[1.06,0,0],'#059669',1.6,.85,.35);      /* X */
+    seg([0,-1.06,0],[0,1.06,0],'#94A3C4',1.3,.7,.3);        /* Y */
+
+    /* current state vector */
+    var st=Math.sin(theta),v=[st*Math.cos(phi),st*Math.sin(phi),Math.cos(theta)];
+
+    /* phi arc on equator */
+    var NP=40;
+    for(var i=0;i<NP;i++){
+      var a1=phi*i/NP,a2=phi*(i+1)/NP;
+      seg([.4*Math.cos(a1),.4*Math.sin(a1),0],[.4*Math.cos(a2),.4*Math.sin(a2),0],'#047857',2,.9,.35);
+    }
+    /* theta arc from +Z toward v */
+    for(var i=0;i<NP;i++){
+      var b1=theta*i/NP,b2=theta*(i+1)/NP;
+      seg([.55*Math.sin(b1)*Math.cos(phi),.55*Math.sin(b1)*Math.sin(phi),.55*Math.cos(b1)],
+          [.55*Math.sin(b2)*Math.cos(phi),.55*Math.sin(b2)*Math.sin(phi),.55*Math.cos(b2)],'#b45309',2,.9,.35);
+    }
+
+    /* projection guides */
+    seg(v,[v[0],v[1],0],'#94A3C4',1.2,.8,.3,[4,4]);
+    seg([v[0],v[1],0],[0,0,0],'#94A3C4',1.2,.8,.3,[4,4]);
+
+    /* vector */
+    var O=proj([0,0,0]),T=proj(v);
+    ctx.beginPath();
+    ctx.moveTo(O[0],O[1]); ctx.lineTo(T[0],T[1]);
+    ctx.strokeStyle='#1a56db'; ctx.lineWidth=3.4; ctx.lineCap='round'; ctx.stroke();
+    arrowHead(T,O,'#1a56db',12);
+    ctx.beginPath(); ctx.arc(T[0],T[1],5,0,6.2832);
+    ctx.fillStyle='#1a56db'; ctx.fill();
+    ctx.beginPath(); ctx.arc(T[0],T[1],2.2,0,6.2832);
+    ctx.fillStyle='#fff'; ctx.fill();
+    ctx.beginPath(); ctx.arc(O[0],O[1],2.6,0,6.2832);
+    ctx.fillStyle='#4A5578'; ctx.fill();
+
+    /* labels */
+    label([0,0,1.2],'|0\u27E9','#1a56db');
+    label([0,0,-1.2],'|1\u27E9','#1a56db');
+    label([1.22,0,0],'|+\u27E9','#059669');
+    label([-1.24,0,0],'|\u2212\u27E9','#059669');
+    label([0,1.22,0],'y','#94A3C4');
+  }
+
+  function readout(){
+    var thD=theta*180/Math.PI, phD=((phi*180/Math.PI)%360+360)%360;
+    var a=Math.cos(theta/2), b=Math.sin(theta/2);
+    var a2=a*a*100, b2=b*b*100;
+    elState.innerHTML=a.toFixed(3)+'|0\u27E9 + e^(i'+Math.round(phD)+'\u00B0)\u00B7'+b.toFixed(3)+'|1\u27E9';
+    elTh.textContent=thD.toFixed(1)+'\u00B0';
+    elPh.textContent=phD.toFixed(1)+'\u00B0';
+    elA2.textContent=a2.toFixed(1)+'%';
+    elB2.textContent=b2.toFixed(1)+'%';
+    barA.style.width=a2+'%';
+    barB.style.width=b2+'%';
+  }
+
+  function tick(now){
+    if(!reduced){
+      /* Larmor-style precession of phi, slow breathing of theta */
+      phi+=0.011;
+      theta=Math.PI/2+0.62*Math.sin((now-t0)*0.00021);
+      if(auto&&!dragging) yaw+=0.0035;
+    }
+    render(); readout();
+    if(!reduced) requestAnimationFrame(tick);
+  }
+
+  /* pointer interaction */
+  var dragging=false,lx=0,ly=0,moved=0;
+  cv.addEventListener('pointerdown',function(e){
+    dragging=true;moved=0;lx=e.clientX;ly=e.clientY;
+    cv.setPointerCapture(e.pointerId);
+  });
+  cv.addEventListener('pointermove',function(e){
+    if(!dragging)return;
+    var dx=e.clientX-lx,dy=e.clientY-ly;
+    lx=e.clientX;ly=e.clientY;
+    moved+=Math.abs(dx)+Math.abs(dy);
+    yaw+=dx*0.011;
+    pitch=Math.max(-1.35,Math.min(1.35,pitch+dy*0.011));
+    if(reduced){render();readout();}
+  });
+  cv.addEventListener('pointerup',function(e){
+    dragging=false;
+    cv.releasePointerCapture(e.pointerId);
+    if(moved<6) auto=!auto;
+  });
+
+  render(); readout();
+  if(!reduced) requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
